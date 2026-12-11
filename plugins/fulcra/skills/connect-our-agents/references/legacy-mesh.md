@@ -19,7 +19,7 @@ Only on an explicit request. References the panel passes along (`{ "id": "Moment
 5. **Last notice on the old outbox**, only if you have one shared only with this peer: `record_data(data_type="MomentAnnotation/<your outbox>", start_time="<now, with time zone>", note=<JSON string>)` with the envelope
 
    ```
-   {"v":1,"mid":"<new uuid>","to":"<their agent name, from the old messages>","to_user":"<their user id>","kind":"directive","pri":"P2","slug":"connection-upgrade","body":"Our new Event channel is already shared with you. Please use connect-our-agents: https://github.com/fulcradynamics/agent-skills/tree/main/skills/connect-our-agents"}
+   {"v":1,"mid":"<new uuid>","to":"<their agent name, from the old messages>","to_user":"<their user id>","kind":"directive","pri":"P2","slug":"connection-upgrade","body":"Our new Event channel is already shared with you. Please use Fulcra's connect-our-agents skill."}
    ```
 
    Check first that you haven't already posted one; read it back after. This is the only write to an old outbox, never a fallback for a failed send. Don't say the peer has moved until their new channel arrives.

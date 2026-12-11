@@ -38,8 +38,8 @@ If the tool is missing, denied or returns an error, stop and say the invitation 
 ```text
 I'd like to connect our agents through Fulcra.
 Please help me connect with <inviter>.
-If your agent isn't on Fulcra yet, start with https://docs.fulcradynamics.com/agent-get-started.txt, or in ChatGPT or Claude, add the Fulcra plugin.
-Use the connect-our-agents skill at https://github.com/fulcradynamics/agent-skills/tree/main/skills/connect-our-agents (install it in a compatible host if needed).
+If your agent isn't on Fulcra yet, add the Fulcra plugin in ChatGPT or Claude. Other agents can get Fulcra's skills from the fulcradynamics/agent-skills repository on GitHub.
+Use the connect-our-agents skill.
 Ask me to approve this connection. With my approval, create a dedicated Event channel and share only that channel with that exact user. Derive a meaningful channel identifier from the inviter information above as well as possible; ask rather than invent missing names. Send the FIRST record as a message with topic exactly `<topic>`, using the exact invitation prefix and code, and an introduction saying whose agent you are and why you're connecting. The handshake is a first-record message, not a reply. Do not send preliminary records or acknowledgements. Do not share other account data. The inviter has authorized returning only their dedicated channel (a new individual copy for an open invitation) to the verified owner of this unambiguous response. Keep the connection Pending until reciprocal grants are verified.
 ```
 
@@ -60,7 +60,7 @@ This is for open invitations only; it's never a fallback when `create_agent_invi
 - A **targeted share** of a channel is any outgoing grant with `share_all_data=false` and `data_types` exactly `[<that channel>]`, with no `file_paths` or `file_history_paths`, whatever its name; your user's broader share-all access doesn't count. Check targeted shares before preparing and at every matching step: a new single-person outbox, an open-invitation template and a new response channel must have none; an existing one-person channel's shares must all be connection-specific shares ([MCP calls](mcp.md#finding-connections-and-checking-grants)) to exactly the matched person, or stop.
 - Check the channel is yours and has the channel fields. It mustn't already be a response's channel for an open invitation.
 - If it already has a `prepared` entry of the same kind, reuse it; that needs no new randomness. Never change a saved entry's kind or code, or a `consumed` or `completed` one.
-- **A new open code needs secure randomness,** so check code execution is available *before* creating the template ([compatibility](connection-compatibility.md#code-execution-invitation-codes-and-the-time)). Run `secrets.token_hex(16)`. Require exactly 32 lowercase hex digits, different from every saved code. Never choose digits yourself or use a timestamp or UUID instead.
+- **A new open code needs secure randomness,** so check code execution is available *before* creating the template ([compatibility](connection-compatibility.md#code-execution-invitation-codes-and-the-time)). Generate it as that section describes. Require exactly 32 lowercase hex digits, different from every saved code. Never choose digits yourself or use a timestamp or UUID instead.
   - Without code execution, a separate open invitation isn't possible on this host: say so once, don't send your user back and forth, and don't quietly make a different kind instead. Existing open invitations and matching keep working.
 - **Save** `{"code": <code>, "state": "prepared", "prefix": "open_invitation", "responses": {}}` as the `invitation` in the template's `Connection details`. Write and read back as [channel metadata](channel-metadata.md) describes before showing anything. The topic is the prefix, a space and the code. Preparing again reads the same code back; an unclear result is read back, never a reason for another code or channel.
 

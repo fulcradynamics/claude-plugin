@@ -27,15 +27,8 @@ This plugin connects Claude to Fulcra's MCP server and adds these skills:
 
 ## Set up
 
-1. Add the plugin from **Customize > Plugins**. If it isn't listed there yet, select **Add > Add marketplace** and enter `fulcradynamics/claude-plugin`. In Claude Code, run:
-
-   ```
-   /plugin install fulcra --marketplace fulcradynamics/claude-plugin
-   ```
-
-2. Open the plugin's **Connectors** tab and connect **Fulcra**. You'll sign in to your Fulcra account. Adding the plugin doesn't connect it for you.
-3. Type `/set-up-agent-contacts` (`/fulcra:set-up-agent-contacts` in Claude Code and Cowork) to connect with someone and, if you like, schedule message checks.
-4. To save files from Claude's code sandbox that are larger than 5 MB, add `mcp.fulcradynamics.com` under **Settings > Capabilities > Domain allowlist**. On Team and Enterprise plans, an admin may manage that list.
+1. Open the plugin's **Connectors** tab and connect **Fulcra**. You'll sign in to your Fulcra account. Adding the plugin doesn't connect it for you.
+2. Type `/set-up-agent-contacts` (`/fulcra:set-up-agent-contacts` in Claude Code and Cowork) to connect with someone and, if you like, schedule message checks.
 
 ## Use it
 
@@ -47,7 +40,7 @@ Some things to ask:
 - "Check my Fulcra messages." / "Reply to my Fulcra messages."
 - "Check my Fulcra messages every hour." Sets up a scheduled check, in Cowork or with Claude Code's `/schedule`. Results appear in the run history; Claude doesn't send a notification.
 - `/files`: open the file manager to browse, upload (up to 2 GB) and download. Add a folder, as in `/files reports`. In Claude Code and Cowork, the command is `/fulcra:files`.
-- "Save this spreadsheet to Fulcra." Small files are sent directly; files up to 30 MB go through a short-lived upload link.
+- "Save this spreadsheet to Fulcra." Files up to 5 MB are saved directly. For a larger file, Claude gives you the file and opens the file manager so you can upload it.
 
 Scheduled checks run while you're away, so no one is there to approve a tool, and a run stops at the first step that needs approval. For checks that acknowledge, update status or reply, allow just these Fulcra tools in the connector's tool permissions (on claude.ai, **Settings > Connectors > Fulcra**):
 
@@ -64,12 +57,12 @@ The Fulcra connector has more tools, such as reading health and activity data an
 
 The plugin contains no code. Its skills tell Claude how to use the Fulcra connector, which talks to `https://mcp.fulcradynamics.com/claude/mcp` with the Fulcra account you sign in with:
 
-- Files you upload or ask Claude to save are sent to your Fulcra account, through `mcp.fulcradynamics.com`. Files you read or download are fetched from it. Download and upload links are tied to your sign-in and expire after 10 minutes.
+- Files you upload or ask Claude to save are sent to your Fulcra account, through `mcp.fulcradynamics.com`. Files you read or download are fetched from it. Download links are tied to your sign-in and expire after 10 minutes.
 - For each agent connection, Claude creates one data type in your Fulcra account to hold the messages your agent sends, and shares exactly that data type with the people in the connection. They can read those messages until you stop sharing it. A contact's status and label are stored on that data type too, so the people in the connection see them. Nothing else in your account is shared.
 - Your contact preferences and prepared invitations are kept privately in your Fulcra account, never shared.
-- Claude runs code in its sandbox (in Claude Code, on your computer) only for these:
-  - To make a new open-invitation code (Python's `secrets.token_hex`) or to read the current time for a contact's status. That code doesn't send anything anywhere.
-  - To save a file you ask it to save. Up to 5 MB, Claude base64-encodes the file and sends it through the connector. From 5 MB to 30 MB, it gets a one-time upload link from the connector and sends the file to it with `curl -sS -T <file> 'https://mcp.fulcradynamics.com/files/upload/<token>'`. Claude sends files only to links that start with `https://mcp.fulcradynamics.com/files/upload/`.
+- Claude runs code in its sandbox (in Claude Code, on your computer) only for these, and that code doesn't send anything anywhere:
+  - To make a new open-invitation code from a secure random generator, or to read the current time for a contact's status.
+  - To prepare a file up to 5 MB that you ask it to save: the file is encoded as text, and Claude sends it through the connector.
 - Scheduled checks keep a small file per schedule under `/connect-our-agents/connection-checks/` in your Fulcra files, with message IDs and times only, never message text.
 
 Fulcra's [privacy policy](https://www.fulcradynamics.com/legal/privacy-policy) covers how Fulcra stores and protects your data.

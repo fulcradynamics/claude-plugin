@@ -23,10 +23,7 @@ Pick by where the file is and how big it is. After saving, tell the user the pat
 
 - **Text you wrote** (notes, JSON, CSV, Markdown): `write_file(path, content)`.
 - **A binary file in your sandbox up to 5 MB** (a spreadsheet, PDF or image you made with code): base64-encode it in the sandbox, then `write_file(path, content=<base64>, encoding="base64")`.
-- **A file in your sandbox over 5 MB, up to 30 MB:** call `write_file(path, encoding="upload_link")`. It returns a one-time link, `https://mcp.fulcradynamics.com/files/upload/<token>`. If the link doesn't start with exactly `https://mcp.fulcradynamics.com/files/upload/`, don't send the file, and tell the user. Otherwise send it from the sandbox with this command, using the token from the end of the link: `curl -sS -T <file> 'https://mcp.fulcradynamics.com/files/upload/<token>'`. The link works once, for 10 minutes.
-  - If `curl` can't connect, or the host is blocked, the sandbox can't reach `mcp.fulcradynamics.com`. Tell the user to add `mcp.fulcradynamics.com` under **Settings > Capabilities > Domain allowlist** and try again. On Team and Enterprise plans an admin may manage that list.
-  - Meanwhile, offer the file manager: give the user the file to download, then they upload it with `/files`.
-- **Over 30 MB:** the user uploads it with the file manager.
+- **A file in your sandbox over 5 MB:** it's too big to send directly. Give the user the file to download, then open the file manager so they can upload it (up to 2 GB).
 - **A file on the user's computer:** Claude can't read it from there. Open the file manager so they can upload it.
 
 Never paste base64 into the conversation for the user, and never print a whole file to save it.
