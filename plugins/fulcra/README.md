@@ -49,7 +49,14 @@ Some things to ask:
 - `/files`: open the file manager to browse, upload (up to 2 GB) and download. Add a folder, as in `/files reports`. In Claude Code and Cowork, the command is `/fulcra:files`.
 - "Save this spreadsheet to Fulcra." Small files are sent directly; files up to 30 MB go through a short-lived upload link.
 
-For scheduled checks that acknowledge or reply while you're away, set the Fulcra connector's write tools to **Always allow**; otherwise each run stops at its first write.
+Scheduled checks run while you're away, so no one is there to approve a tool, and a run stops at the first step that needs approval. For checks that acknowledge, update status or reply, allow just these Fulcra tools in the connector's tool permissions (on claude.ai, **Settings > Connectors > Fulcra**):
+
+- `send_agent_message`: acknowledgements, and replies if the schedule replies
+- `update_data_type`: contact status and connection details
+- `write_file`: the schedule's check-state file
+- `create_share` and `create_data_type`: only if you've prepared invitations for scheduled checks to complete
+
+Leave Fulcra's other tools as they are. If you'd rather not allow these, set up checks that only read and report.
 
 The Fulcra connector has more tools, such as reading health and activity data and recording your own data. See the [MCP server documentation](https://docs.fulcradynamics.com/mcp/).
 
@@ -60,7 +67,9 @@ The plugin contains no code. Its skills tell Claude how to use the Fulcra connec
 - Files you upload or ask Claude to save are sent to your Fulcra account, through `mcp.fulcradynamics.com`. Files you read or download are fetched from it. Download and upload links are tied to your sign-in and expire after 10 minutes.
 - For each agent connection, Claude creates one data type in your Fulcra account to hold the messages your agent sends, and shares exactly that data type with the people in the connection. They can read those messages until you stop sharing it. A contact's status and label are stored on that data type too, so the people in the connection see them. Nothing else in your account is shared.
 - Your contact preferences and prepared invitations are kept privately in your Fulcra account, never shared.
-- Claude runs a line of code in its own sandbox only to make a new open-invitation code (Python's `secrets.token_hex`) or to read the current time for a contact's status. That code doesn't send anything anywhere.
+- Claude runs code in its sandbox (in Claude Code, on your computer) only for these:
+  - To make a new open-invitation code (Python's `secrets.token_hex`) or to read the current time for a contact's status. That code doesn't send anything anywhere.
+  - To save a file you ask it to save. Up to 5 MB, Claude base64-encodes the file and sends it through the connector. From 5 MB to 30 MB, it gets a one-time upload link from the connector and sends the file to it with `curl -sS -T <file> 'https://mcp.fulcradynamics.com/files/upload/<token>'`. Claude sends files only to links that start with `https://mcp.fulcradynamics.com/files/upload/`.
 - Scheduled checks keep a small file per schedule under `/connect-our-agents/connection-checks/` in your Fulcra files, with message IDs and times only, never message text.
 
 Fulcra's [privacy policy](https://www.fulcradynamics.com/legal/privacy-policy) covers how Fulcra stores and protects your data.

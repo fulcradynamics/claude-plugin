@@ -100,12 +100,8 @@ If the connector offers `match_agent_invitations`, call it once instead of the s
    - no `share_all_data`, and no group or time limit.
 
    A grant that also shares files doesn't count. Remove duplicate owner and channel pairs. The account that shares the channel is the responder, whatever the introduction says. Check each channel's fields: skip one whose fields were read successfully but can't hold messages, before reading its history. A failed or incomplete lookup means "evidence unavailable", not an unrelated channel or a wrong code.
-2. **Read its full history,** from `0001-01-01T00:00:00Z` to a trusted current time (round a fractional end up to the next whole second), with `get_records(…, fulcra_userid=<owner>)`:
-   - in back-to-back windows of whole seconds, each at most 100 years long, each starting exactly where the last ended;
-   - never a 7- or 30-day lookback or `latest=true`;
-   - read every row. Malformed, partial, cut-off or unverifiable history means "evidence unavailable".
-   - Split capped windows only at whole seconds, and remove duplicates at the boundaries by ID. Conflicting duplicates, or a cap that can't be split further, stay unknown.
-3. **The earliest record decides.** Across all kinds, the earliest `start_time` must belong to exactly one record. It must be a `message`, and its `topic` must equal the saved prefix, a space and the code exactly, without trimming or case changes. A later handshake, or a tie for earliest, doesn't match.
+2. **Read from the channel's creation.** Take the channel's `created_at` from the catalog entry you checked in step 1, and read its records with `get_records(…, fulcra_userid=<owner>)` from then to a trusted current time. If there's no `created_at`, start one year before now. This window is only for matching; ordinary message checks and completed connections don't change.
+3. **A handshake in that window matches.** At least one record in it must be a `message` whose `topic` equals the saved prefix, a space and the code exactly, without trimming or case changes. It doesn't have to be the channel's first record.
    - A single-person code needs exactly one owner and channel overall.
    - An open code needs exactly one channel per responder; if one person shares several, their response stays pending.
 
