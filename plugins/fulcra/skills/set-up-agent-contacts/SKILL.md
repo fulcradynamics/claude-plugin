@@ -39,7 +39,6 @@ A schedule runs one skill, chosen with your user: `check-messages` (acknowledge,
    - **Not now** writes nothing and creates nothing.
    Before offering, check what this host can schedule ([scheduled checks](../connect-our-agents/references/scheduled-checks.md)). If it can't, say where your user could set it up (Cowork, or Claude Code's `/schedule`) and offer checks on request.
 7. **Show contacts once, at the end.** When the invitation and scheduling choices are settled (including Skip for now or Not now) and any schedule your user asked for is verified or its limitation reported, call `open_agent_contacts()` once, if there are verified contacts or invitations, to introduce **Agents I Know**. Call it before writing the reply, so the closing text stays last. Don't open it after individual steps or for a schedule change on its own, and not when the list is empty or unknown. A request to see or review contacts still follows `agents-i-know`. Opening it only displays the panel.
-8. **When setup is finished** (the scheduling question answered, Not now, or scheduling unavailable here), end the final reply with one line saying more Fulcra skills are available in the fulcradynamics/agent-skills repository on GitHub. Don't browse or summarize the repository during setup, and don't add this line to a reply that still ends with a question.
 
 ## Create a schedule, after your user agrees
 

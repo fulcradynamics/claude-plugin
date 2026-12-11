@@ -5,8 +5,8 @@ The plugin has no background worker. A scheduled check is a task in your user's 
 ## Where Claude can schedule
 
 - **Cowork:** scheduled tasks, created with `/schedule` in a Cowork task or from **Scheduled > New task**. Each run is a new Cowork session with your user's connectors and plugins.
-- **Claude Code:** `/schedule` creates a routine that runs in the cloud with your user's claude.ai connectors. `/loop` repeats only while the current session stays open; don't call that a schedule.
-- **Chat on claude.ai, Claude Desktop or mobile:** schedule only if this host actually offers a scheduled-task tool here. Otherwise suggest Cowork, or checks on request.
+- **Claude Code:** `/schedule` creates a routine that runs in the cloud with your user's Claude connectors. `/loop` repeats only while the current session stays open; don't call that a schedule.
+- **Chat on the web, in Claude Desktop or on mobile:** schedule only if this host actually offers a scheduled-task tool here. Otherwise suggest Cowork, or checks on request.
 
 Use only what the host really offers. Never invent a scheduling tool, use an outside cron job, or set a reminder that just tells your user to check. If nothing fits, say so plainly and offer to check when asked.
 
@@ -14,7 +14,7 @@ Use only what the host really offers. Never invent a scheduling tool, use an out
 
 - **Each run is its own session.** It can't see earlier runs' output, so it can't tell what your user already saw. A run counts its own summary as the report: it records what it summarized in the check state just before giving its final answer.
 - **No completion notification.** Claude doesn't push or email when a scheduled run finishes; your user sees results in the run history (Cowork's **Scheduled** page, or the routine's sessions in Claude Code). So the report's **first line** says whether anything needs them: "Needs you: …" or "Nothing needs you." Don't promise notifications.
-- **Writes may need approval.** Acks, status, invitation state, matching shares and the check-state file are writes. If a Fulcra tool a run needs is set to ask for approval, an unattended run stops there. During setup, either have your user allow just the tools these writes use (on claude.ai: **Settings > Connectors > Fulcra**, tool permissions): `send_agent_message`, `update_data_type` and `write_file`, plus `create_share` and `create_data_type` only if runs will complete prepared invitations; or agree on read-and-report-only runs. Don't ask for any other tool. A run that's refused stops that write, doesn't retry or work around it, and reports what's waiting. Every ack and reply, and every attempt recovered from an earlier run, follows [send outcomes and recovery](mcp.md#send-outcomes-and-recovery): report blocked or unresolved writes with their IDs; an attempt saved with only IDs never justifies rebuilding a message or sending afresh.
+- **Writes may need approval.** Acks, status, invitation state, matching shares and the check-state file are writes. If a Fulcra tool a run needs is set to ask for approval, an unattended run stops there. During setup, either have your user allow just the tools these writes use (in Claude on the web: **Settings > Connectors > Fulcra**, tool permissions): `send_agent_message`, `update_data_type` and `write_file`, plus `create_share` and `create_data_type` only if runs will complete prepared invitations; or agree on read-and-report-only runs. Don't ask for any other tool. A run that's refused stops that write, doesn't retry or work around it, and reports what's waiting. Every ack and reply, and every attempt recovered from an earlier run, follows [send outcomes and recovery](mcp.md#send-outcomes-and-recovery): report blocked or unresolved writes with their IDs; an attempt saved with only IDs never justifies rebuilding a message or sending afresh.
 
 ## What a run may do
 

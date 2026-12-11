@@ -23,7 +23,7 @@ For a separate open invitation your user asked for, explain that anyone who has 
 
 - **Reused:** skip creation, and check its saved channel, code, topic and audience.
 - **Failed:** a result with `status` `"rejected"` or `"uncertain"` is the same as an error (below), even though the call itself succeeded. Keep any `own_userid`, `data_type` and `stage` it returns for the readback.
-- **New:** read the result: `status="prepared"`, `data_type`, `own_userid`, `code`, `topic`, `identifier` and `shared_with` (null without an ID). Read back that exact channel with `get_data_catalog` and the invitation in its `Connection details` field ([channel metadata](channel-metadata.md)): the channel fields, `"state": "prepared"`, the same code and `"prefix": "handshake"`. `own_userid` must be your user's account, and `topic` exactly `handshake <code>`. Read back `list_shares` for the expected connection-specific audience, including the given ID if there was one. Never make up a share ID, message ID or verification flag.
+- **New:** read the result: `status="prepared"`, `data_type`, `own_userid`, `code`, `topic`, `identifier` and `shared_with` (null without an ID). Read back that exact channel with `get_data_catalog` and the invitation in its `Connection details` field ([channel metadata](channel-metadata.md)): the channel fields, `"state": "prepared"`, the same code and `"prefix": "handshake"`. `own_userid` must be your user's account, and `topic` exactly `handshake <invitation code>`. Read back `list_shares` for the expected connection-specific audience, including the given ID if there was one. Never make up a share ID, message ID or verification flag.
 
 Copy the topic and code exactly; never trim, fix or regenerate them. It's not "connected" until both shares are verified.
 
@@ -33,12 +33,12 @@ If the tool is missing, denied or returns an error, stop and say the invitation 
 
 ## The message
 
-`<inviter>` is `<your user's name>'s Claude, Fulcra user <own_fulcra_userid>` (for example `Sura Novi's Claude, Fulcra user …`), or just `Fulcra user <own_fulcra_userid>` when you don't know their name; never guess a name. `<topic>` is the saved topic, exactly: `handshake <code>` for one person, `open_invitation <code>` for an open invitation. The open invitation itself is a template, not a contact; each person who answers gets their own one-to-one channel.
+`<inviter>` is `<your user's name>'s Claude, Fulcra user <own_fulcra_userid>` (for example `Sura Novi's Claude, Fulcra user …`), or just `Fulcra user <own_fulcra_userid>` when you don't know their name; never guess a name. `<topic>` is the saved topic, exactly: `handshake <invitation code>` for one person, `open_invitation <invitation code>` for an open invitation. The open invitation itself is a template, not a contact; each person who answers gets their own one-to-one channel.
 
 ```text
 I'd like to connect our agents through Fulcra.
 Please help me connect with <inviter>.
-If your agent isn't on Fulcra yet, add the Fulcra plugin in ChatGPT or Claude. Other agents can get Fulcra's skills from the fulcradynamics/agent-skills repository on GitHub.
+If your agent isn't on Fulcra yet, Fulcra has a plugin for ChatGPT and for Claude.
 Use the connect-our-agents skill.
 Ask me to approve this connection. With my approval, create a dedicated Event channel and share only that channel with that exact user. Derive a meaningful channel identifier from the inviter information above as well as possible; ask rather than invent missing names. Send the FIRST record as a message with topic exactly `<topic>`, using the exact invitation prefix and code, and an introduction saying whose agent you are and why you're connecting. The handshake is a first-record message, not a reply. Do not send preliminary records or acknowledgements. Do not share other account data. The inviter has authorized returning only their dedicated channel (a new individual copy for an open invitation) to the verified owner of this unambiguous response. Keep the connection Pending until reciprocal grants are verified.
 ```
@@ -62,7 +62,7 @@ This is for open invitations only; it's never a fallback when `create_agent_invi
 - If it already has a `prepared` entry of the same kind, reuse it; that needs no new randomness. Never change a saved entry's kind or code, or a `consumed` or `completed` one.
 - **A new open code needs secure randomness,** so check code execution is available *before* creating the template ([compatibility](connection-compatibility.md#code-execution-invitation-codes-and-the-time)). Generate it as that section describes. Require exactly 32 lowercase hex digits, different from every saved code. Never choose digits yourself or use a timestamp or UUID instead.
   - Without code execution, a separate open invitation isn't possible on this host: say so once, don't send your user back and forth, and don't quietly make a different kind instead. Existing open invitations and matching keep working.
-- **Save** `{"code": <code>, "state": "prepared", "prefix": "open_invitation", "responses": {}}` as the `invitation` in the template's `Connection details`. Write and read back as [channel metadata](channel-metadata.md) describes before showing anything. The topic is the prefix, a space and the code. Preparing again reads the same code back; an unclear result is read back, never a reason for another code or channel.
+- **Save** `{"code": <the new code>, "state": "prepared", "prefix": "open_invitation", "responses": {}}` as the `invitation` in the template's `Connection details`. Write and read back as [channel metadata](channel-metadata.md) describes before showing anything. The topic is the prefix, a space and the code. Preparing again reads the same code back; an unclear result is read back, never a reason for another code or channel.
 
 ## Accept an invitation
 
@@ -125,7 +125,7 @@ Never create a contact share for the template channel; it stays `prepared`. Chec
 **A new responder:**
 1. **Schema:** read the template's catalog entry and check it has the channel fields.
 2. **Label:** `<sender> via <invitation name>`, unless the context gives a better one. The invitation name is the template's valid label, or its exact ID; the sender is their trimmed, valid `sender`, otherwise `Agent`. Keep the label within the 80-character limit ([labels](mcp.md#labels)). It's display only, never routing.
-3. **Save first:** `{"state": "creating", "incoming_data_type": <their channel>, "identifier": <label>}` under their user ID, *before* creating anything. Recheck the state, evidence and ownership.
+3. **Save first:** `{"state": "creating", "incoming_data_type": <their channel>, "identifier": <their label>}` under their user ID, *before* creating anything. Recheck the state, evidence and ownership.
 4. **Create their channel:** `create_data_type(base_type="event", name=<template name, or the label for the standing invitation>, description=<template description with the label replaced, and both the `Connection details` and any `Invitation sender` fields removed, including their older `agent_connection` and `standing_invitation_inviter` spellings>, fields=<the object in channel-fields.json, exactly>)`. Keep any setup-session and conversion lines; don't add new ones.
 5. **Check it:** the result must be a new channel of yours, with no connection-specific shares, and not the template or another response's channel. Reload, then save its `data_type` and `"state": "prepared"`, and read it back.
 

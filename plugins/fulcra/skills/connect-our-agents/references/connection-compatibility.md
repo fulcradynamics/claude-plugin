@@ -22,14 +22,14 @@ The Fulcra tools the connector offers show what it supports. Use this reference 
 A new open-invitation code must come from the operating system's secure random generator, never from you choosing digits, a timestamp or a UUID. Status needs the current UTC time from a real clock. Get both by running code in this host:
 
 - **Claude Code and Cowork:** run code that takes 16 bytes from that generator and writes them as 32 lowercase hex digits, and code that reads the current time in UTC.
-- **claude.ai, Claude Desktop and mobile chat:** do the same with the code execution tool if it's turned on (**Settings > Capabilities**).
+- **Claude on the web, Claude Desktop and mobile chat:** do the same with the code execution tool if it's turned on (**Settings > Capabilities**).
 - **No code execution:** say so. Single-person invitations don't need it, and **Copy open invitation** in the **Agents I Know** panel creates the standing open invitation. Other new open invitations aren't possible here, so don't send your user in circles, or quietly make a different kind instead. Codes already saved, matching and everything else still work. Without a trusted time, keep status in chat.
 
 The Fulcra connector itself doesn't run code, and some scheduled runs may not be able to either. Never claim a host can when you haven't checked.
 
 ## When something's missing
 
-- **No Fulcra tools at all:** the connector isn't connected. On claude.ai, Claude Desktop or Cowork, connect it from **Customize > Plugins > Fulcra > Connectors**; in Claude Code, run `/mcp` and authenticate Fulcra. Never ask for credentials in chat.
+- **No Fulcra tools at all:** the connector isn't connected. On the web, in Claude Desktop or in Cowork, connect it from **Customize > Plugins > Fulcra > Connectors**; in Claude Code, run `/mcp` and authenticate Fulcra. Never ask for credentials in chat.
 - **A sign-in error:** reconnect the same way; it isn't a sign the account is wrong.
 - **A tool or capability missing:** stop that operation and say what's unavailable. Never substitute a lower-level tool to get around a missing or failing one (for example `record_data` instead of a send).
 - **A skill file that won't load** is a plugin problem, not an account problem. Stop the operation that needed it.
