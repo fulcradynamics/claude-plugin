@@ -11,7 +11,7 @@ The Fulcra tools the connector offers show what it supports. Use this reference 
 | A **new** single-person invitation | `create_agent_invitation(inviter_name, recipient_name, recipient_userid=None)` when your user asks for one, plus a catalog and shares readback. The server generates and saves the code, so no code execution is needed; it always creates a new channel. If it's missing, denied or unclear, stop: check by reading, with no other tools and no second call ([invitations](invite.md#verify-a-single-person-invitation)). Verified prepared invitations can still be reused. |
 | A **new** open-invitation code | Real secure randomness from code execution in this host (below). |
 | Match by hand | Exact owner and channel from the catalog and shares; metadata writes to save the pair. No handshake, matching fields or saved metadata is needed to use a route that's otherwise clear. A new share back also needs `create_share` and your user's approval of the audience. |
-| Match invitations automatically | Metadata writes, `create_share` with exact `Event` types and direct users, and complete incoming history through `get_records`. Open invitations also need `create_data_type` for each responder's channel. |
+| Match invitations automatically | Metadata writes, `create_share` with exact `Event` types and direct users, and the handshake from their channel through `get_records`. Open invitations also need `create_data_type` for each responder's channel. Without one unambiguous handshake, the invitation stays pending. |
 | Send, reply, ack | `send_agent_message` (see [MCP calls](mcp.md#sending)). |
 | Status | Metadata writes and a trusted current UTC time from code execution (below). |
 | Decline or end | `delete_share`, `archive_data_type`. |

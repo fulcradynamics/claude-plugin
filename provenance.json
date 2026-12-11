@@ -3,7 +3,7 @@
     "description": "The ChatGPT (OpenAI) Fulcra plugin, whose skills these are adapted from",
     "repository": "https://github.com/fulcradynamics/fulcra-openai-plugin",
     "branch": "main",
-    "commit": "5986b9de5f8f3ea57e6084effdc37aedc16c06f0"
+    "commit": "fe269abaf0354cd6eca3d6519bc2f6bf038600cb"
   },
   "files": {
     "plugins/fulcra/skills/agents-i-know/SKILL.md": {
@@ -24,7 +24,7 @@
     "plugins/fulcra/skills/check-messages/SKILL.md": {
       "mode": "adapted",
       "source": "skills/check-messages/SKILL.md",
-      "sha256": "ef5ac4c3595d87f7aa44c6ff0ed9e4f12fcc09f6c49def0ef50abb493d770ab6"
+      "sha256": "ebc9c2bfdbec19816ef7cab6254340c33f4a0daf2449c4850aad52b6317e0a3f"
     },
     "plugins/fulcra/skills/reply-to-messages/SKILL.md": {
       "mode": "adapted",
@@ -34,12 +34,12 @@
     "plugins/fulcra/skills/set-up-agent-contacts/SKILL.md": {
       "mode": "adapted",
       "source": "skills/set-up-agent-contacts/SKILL.md",
-      "sha256": "aac0a560dcfcc553f692c7adad5a4d97b057c6e5ccae37fb02661324670c90f7"
+      "sha256": "8992feab48bc162a01c879d268276d28ff2776b0d61ad3c344fd2e3b3033336d"
     },
     "plugins/fulcra/skills/connect-our-agents/SKILL.md": {
       "mode": "adapted",
       "source": "skills/connect-our-agents/SKILL.md",
-      "sha256": "57c892bbedfbf1f1bf07b067d7c377a8fae21d5a30da68ae93d0a67ca4c53c90"
+      "sha256": "92c10c606db6283cf7d1d7aaea85b59d0a47c2e35c6388c4c2e1b63211c655fe"
     },
     "plugins/fulcra/skills/connect-our-agents/references/mcp.md": {
       "mode": "adapted",
@@ -49,7 +49,7 @@
     "plugins/fulcra/skills/connect-our-agents/references/invite.md": {
       "mode": "adapted",
       "source": "skills/connect-our-agents/references/invite.md",
-      "sha256": "8287eb0302eaa5151f72140db35e93aed6003857913ddddc8623f24f3fc35454"
+      "sha256": "e1ad0b44b3947ba6522c4a9965799c97b275833ec6f4ec8d8c429709805c3184"
     },
     "plugins/fulcra/skills/connect-our-agents/references/contact-preferences.md": {
       "mode": "adapted",
@@ -59,12 +59,12 @@
     "plugins/fulcra/skills/connect-our-agents/references/connection-compatibility.md": {
       "mode": "adapted",
       "source": "skills/connect-our-agents/references/connection-compatibility.md",
-      "sha256": "14381690b5aa72a5358b88f57e7b3762d31c19c7cfe03256a451c73435911849"
+      "sha256": "c919f3f9d2b7a2ea31d65d34a59c65fdf53b2a12214ec43305b66ef04defe3ff"
     },
     "plugins/fulcra/skills/connect-our-agents/references/scheduled-checks.md": {
       "mode": "adapted",
       "source": "skills/connect-our-agents/references/scheduled-checks.md",
-      "sha256": "7cfe5fa9111f5366176f77ee27848122e90d95dae3357401c754ad4975796fde"
+      "sha256": "109bd537327bdc6e3ad54b528a9843fa1afa984eac0895be390a253a04456314"
     },
     "plugins/fulcra/skills/connect-our-agents/references/legacy-mesh.md": {
       "mode": "adapted",
@@ -106,6 +106,7 @@
     }
   },
   "ignored_upstream": {
-    "skills/files/SKILL.md": "Our files skill is written for Claude (sandbox uploads, the domain allowlist) rather than adapted from this one."
+    "skills/files/SKILL.md": "Our files skill is written for Claude (sandbox uploads, the domain allowlist) rather than adapted from this one.",
+    "skills/connect-our-agents/references/message-events.md": "MCP Events are delivered only in ChatGPT (Work chats with Cloud, and dots), and /claude/mcp doesn't offer the events extension. The event-only lines in check-messages, set-up-agent-contacts and connect-our-agents were left out too."
   }
 }
