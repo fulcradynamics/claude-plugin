@@ -89,7 +89,7 @@
       "source": "skills/connect-our-agents/references/private-state.md",
       "sha256": "8ac7420d6d37f3962d8d5baed529291206a23b6746026ff34d2fb83a5fc09e92"
     },
-    "plugins/fulcra/icon.png": {
+    "plugins/fulcra/.claude-plugin/icon.png": {
       "mode": "verbatim",
       "source": "assets/icon.png",
       "sha256": "cdbc0d38cdd39b6fa475d6f8e8fa657285840f720f733d312097321973a425b1"
@@ -106,7 +106,7 @@
     }
   },
   "ignored_upstream": {
-    "skills/files/SKILL.md": "Our files skill is written for Claude (sandbox uploads, the domain allowlist) rather than adapted from this one.",
+    "skills/files/SKILL.md": "Our files skill is written for Claude (the file manager panel, and saving from Claude's sandbox) rather than adapted from this one.",
     "skills/connect-our-agents/references/message-events.md": "MCP Events are delivered only in ChatGPT (Work chats with Cloud, and dots), and /claude/mcp doesn't offer the events extension. The event-only lines in check-messages, set-up-agent-contacts and connect-our-agents were left out too."
   }
 }
