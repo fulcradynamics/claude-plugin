@@ -41,11 +41,11 @@ skills.lock                         which skills sync-skills.sh copies
 
 ## Where the skills come from
 
-- **The contact skills** (`agents-i-know`, `invite`, `send`, `check-messages`, `reply-to-messages`, `set-up-agent-contacts`, `connect-our-agents`) are designed for Claude and inspired by [fulcradynamics/fulcra-openai-plugin](https://github.com/fulcradynamics/fulcra-openai-plugin). They're rewritten, not copied: Claude has no setup button, no native settings, no @-mentions and different scheduling, and the text is plainer. `provenance.json` records each file's source and a hash of the source content it was adapted from.
+- **The contact skills** (`agents-i-know`, `invite`, `send`, `check-messages`, `reply-to-messages`, `set-up-agent-contacts`, `connect-our-agents`) are designed for Claude and inspired by the ChatGPT Fulcra plugin (`fulcradynamics/fulcra-openai-plugin`, a private repository). They're rewritten, not copied: Claude has no setup button, no native settings, no @-mentions and different scheduling, and the text is plainer. `provenance.json` records each file's source and a hash of the source content it was adapted from.
 - **`files`** is written for Claude.
 - **`connect-our-agents`** used to be a verbatim copy from [fulcradynamics/agent-skills](https://github.com/fulcradynamics/agent-skills). That skill still exists there, for agents that use the Fulcra CLI or other hosts; the plugin's version uses the connector's contact tools, which the CLI doesn't have.
 
-To see what changed upstream since the skills were adapted, and port it by hand:
+To see what changed upstream since the skills were adapted, and port it by hand, maintainers with access to that private repository can run the commands below. Installing, using and validating this plugin don't need it.
 
 ```sh
 scripts/check-upstream.py <fulcra-openai-plugin checkout>           # against its origin/main
